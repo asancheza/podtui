@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="podtui-token" content="__PODTUI_TOKEN__">
+  <meta name="color-scheme" content="dark light">
+  <title>Podtui — Local containers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to containers</a>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true">p.</span>podtui<span class="version-tag">LOCAL</span></a>
+    <div class="workspace"><span class="workspace-avatar">P</span><div><strong>Personal workspace</strong><small>Default Podman connection</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav aria-label="Container views">
+      <button class="nav-item active" data-filter="all"><span class="nav-symbol" aria-hidden="true">&#9639;</span>All containers<span id="nav-total" class="nav-count">—</span></button>
+      <button class="nav-item" data-filter="running"><span class="dot green" aria-hidden="true"></span>Running<span id="nav-running" class="nav-count">—</span></button>
+      <button class="nav-item" data-filter="stopped"><span class="dot amber" aria-hidden="true"></span>Not running<span id="nav-stopped" class="nav-count">—</span></button>
+      <button class="nav-item" id="activity-nav"><span class="nav-symbol" aria-hidden="true">&#9684;</span>Session activity</button>
+    </nav>
+    <div class="sidebar-note"><span class="nav-label">YOUR RUNTIME, YOUR RULES</span><p>No Docker dependency.<br>No cloud control plane.<br>Just your local containers.</p><span class="rust-tag">Built with Rust</span></div>
+    <div class="sidebar-bottom"><a href="/site/">Product &amp; getting started <span aria-hidden="true">&#8599;</span></a><button id="help-open">Keyboard shortcuts <kbd>?</kbd></button><div class="local-status"><span id="runtime-dot" class="dot amber"></span><span id="runtime-label">Connecting to Podman</span></div><span class="version">PODTUI / 0.1.0</span></div>
+  </aside>
+  <main id="content">
+    <header class="topbar"><div class="breadcrumb">Personal workspace <span>/</span> <strong id="breadcrumb">All containers</strong></div><div class="topbar-actions"><span class="local-badge">LOCALHOST ONLY</span><button id="theme-toggle" class="icon-button" aria-label="Switch color theme">◐</button><span class="avatar">P</span></div></header>
+    <section class="page">
+      <div class="page-heading"><div><span class="eyebrow">CONTAINER WORKSPACE</span><h1>Your containers<span class="accent">.</span></h1><p>A little less overhead. A lot more clarity.</p></div><div class="page-actions"><button id="refresh" class="button">Refresh <kbd>R</kbd></button><button id="create-open" class="button primary">+ New container <kbd>C</kbd></button></div></div>
+      <section class="stats" aria-label="Container counts">
+        <div class="stat"><span>ALL CONTAINERS</span><strong id="stat-total">—</strong><small>On your default connection</small></div>
+        <div class="stat"><span>RUNNING</span><strong id="stat-running" class="green-text">—</strong><small>Currently active</small></div>
+        <div class="stat"><span>NOT RUNNING</span><strong id="stat-stopped">—</strong><small>Stopped, created or other states</small></div>
+        <div class="stat"><span>IMAGES IN USE</span><strong id="stat-images">—</strong><small>Distinct images in the list</small></div>
+      </section>
+      <div id="error" class="error-banner" role="alert" hidden><strong>Could not complete the operation</strong><p id="error-message"></p><p>On macOS, install Podman, initialize a machine once, then start it:</p><code>brew install podman<br>podman machine init<br>podman machine start</code><button id="error-dismiss" class="text-button">Dismiss</button></div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <section id="inventory">
+        <div class="toolbar"><div class="tabs" role="group" aria-label="Filter containers"><button class="tab active" data-filter="all">All containers</button><button class="tab" data-filter="running">Running</button><button class="tab" data-filter="stopped">Not running</button></div><label class="search"><span aria-hidden="true">&#8981;</span><input id="search" type="search" placeholder="Search containers…" aria-label="Search names, images or IDs"><kbd>/</kbd></label></div>
+        <div class="explorer">
+          <div class="table-pane"><div class="table-scroll"><table><thead><tr><th scope="col">Container</th><th scope="col">State</th><th scope="col">Image</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="containers"></tbody></table></div><div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">&#9639;</span><h2 id="empty-title">Connecting to your runtime</h2><p id="empty-description">Containers will appear here once Podman is reachable.</p></div><div class="table-footer"><span id="view-count">Waiting for Podman</span><span id="last-update">Auto-refresh every 5s</span></div></div>
+          <aside class="inspector" aria-label="Container details"><div class="inspector-header"><strong id="detail-title">Container details</strong><button id="detail-clear" class="icon-button" aria-label="Clear selection">&times;</button></div><div id="selection-empty" class="selection-empty"><span class="empty-icon" aria-hidden="true">&#9671;</span><h2>A closer look.</h2><p>Select a container to inspect its configuration and read its logs.</p><small>Nothing runs until you ask.</small></div><section id="selection" hidden><div class="detail-meta"><span id="detail-state" class="badge"></span><p id="detail-image"></p><code id="detail-id"></code></div><div class="detail-tabs"><button id="logs" class="button">Logs <kbd>L</kbd></button><button id="inspect" class="button">Inspect <kbd>I</kbd></button></div><p class="snapshot-note" id="detail-note">Logs and inspection are on-demand snapshots.</p><pre id="detail-output" tabindex="0">Choose Logs or Inspect to load details.</pre></section></aside>
+        </div>
+      </section>
+      <section id="activity" class="activity" hidden><h2>Session activity</h2><p>Operations attempted in this browser tab. In-memory only, not a persistent audit log.</p><ol id="activity-list"></ol><p id="activity-empty">No operations attempted yet.</p></section>
+      <footer class="page-footer"><span>Podman does the heavy lifting. You stay in control.</span><span>Terminal + browser. One Rust backend.</span></footer>
+    </section>
+  </main>
+  <dialog id="create-dialog" aria-labelledby="create-title"><form id="create-form"><div class="dialog-heading"><span class="eyebrow">NEW CONTAINER</span><h2 id="create-title">Start something.</h2><p>Podman pulls missing images, then creates and starts your container.</p></div><label>Image <input name="image" required maxlength="512" placeholder="docker.io/library/nginx:alpine" autocomplete="off"></label><label>Name <span class="optional">optional</span><input name="name" maxlength="128" placeholder="my-web" autocomplete="off"></label><label>Port mapping <span class="optional">optional</span><input name="port" maxlength="11" placeholder="8080:80" autocomplete="off"></label><p class="form-hint">TCP · HOST:CONTAINER · Published ports use Podman's default bind address. Use a fully qualified image to avoid short-name prompts.</p><p id="create-error" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button" data-close="create-dialog">Cancel</button><button id="create-submit" class="button primary">Create &amp; start</button></div></form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><form id="delete-form"><div class="dialog-heading"><span class="eyebrow">CONFIRM DELETION</span><h2 id="delete-title">Remove container?</h2><p id="delete-description"></p></div><p>Container writable data will be lost. Volumes and images are not removed. Running containers must be stopped first; deletion never uses force.</p><p id="delete-error" class="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="button" data-close="delete-dialog">Keep container</button><button id="delete-submit" class="button danger">Delete container</button></div></form></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">Keyboard shortcuts</h2><dl class="shortcuts"><dt><kbd>/</kbd></dt><dd>Search containers</dd><dt><kbd>C</kbd></dt><dd>Create container</dd><dt><kbd>R</kbd></dt><dd>Refresh list</dd><dt><kbd>L</kbd> / <kbd>I</kbd></dt><dd>Selected container logs / inspect</dd><dt><kbd>?</kbd></dt><dd>This reference</dd><dt><kbd>Escape</kbd></dt><dd>Close dialog</dd></dl><button class="button" data-close="help-dialog">Close</button></dialog>
+</body>
+</html>
