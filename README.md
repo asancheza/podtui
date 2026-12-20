@@ -69,9 +69,12 @@ Port publication by Podman itself is separate and may expose a container externa
 
 ## GitHub Pages product site
 
-`docs/` contains a self-contained, responsive landing page with an illustrative
-product preview, features, terminal/web comparison, install commands and a quick
+`docs/` contains a self-contained, responsive landing page with large, switchable
+**Web / TUI** illustrative previews, features, terminal/web comparison, install commands and a quick
 guide. Every displayed sample container/log is explicitly labeled synthetic.
+Direct preview links: [Web](https://asancheza.github.io/podtui/#web) and
+[TUI](https://asancheza.github.io/podtui/#tui). The selector supports arrow keys
+and Home/End; without JavaScript, both previews remain visible.
 Preview it locally at **http://127.0.0.1:8787/site/** while `podtui --web` runs.
 The product site is static and cannot manage containers.
 
